@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RJ Fashion House | Shirts &amp; Pants Storefront</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFF5F8;
+            color: #1A1A24;
+            overflow-x: hidden;
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hidden {
+            display: none !important;
+            pointer-events: none !important;
+        }
+        button, a, input, select, textarea {
+            touch-action: manipulation;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF5F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F3DCE4;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F472B6;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#FFE4EE] selection:text-[#1A1A24]">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY TOP HEADER                                                     -->
+    <!-- ===================================================================== -->
+    <header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#F3DCE4] shadow-2xs">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-4 py-3">
+                <!-- Brand Monogram & Title -->
+                <a href="#top" data-action="reset-store" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] flex items-center justify-center font-serif font-bold text-lg text-[#BE185D] group-hover:scale-105 transition-transform">
+                        RJ
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-base sm:text-xl text-[#1A1A24] tracking-tight block leading-none">
+                            RJ Fashion House
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-[#BE185D] font-bold">
+                            SHIRTS &amp; PANTS
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Real-Time Search Bar & Recent Orders Button -->
+                <div class="flex items-center gap-2 w-full lg:w-auto lg:flex-1 lg:max-w-xl justify-end">
+                    <div class="relative flex-1 flex items-center">
+                        <span class="absolute left-3 text-sm select-none pointer-events-none" aria-hidden="true">🔍</span>
+                        <input
+                            type="search"
+                            id="live-search-input"
+                            placeholder="Search title, Shirt, Pant, SKU, fabric, color..."
+                            aria-label="Search shirts and pants"
+                            autocomplete="off"
+                            class="w-full pl-9 pr-9 py-2 sm:py-2.5 text-xs sm:text-sm bg-[#FFF5F8] focus:bg-white text-[#1A1A24] placeholder-gray-500 border border-[#F3DCE4] focus:border-[#BE185D] rounded-2xl outline-none transition-all"
+                        >
+                        <button
+                            type="button"
+                            id="clear-search-btn"
+                            data-action="clear-search"
+                            aria-label="Clear search"
+                            class="hidden absolute right-2 w-6 h-6 rounded-full text-xs font-bold text-[#9D174D] bg-[#FFE4EE] hover:bg-[#F3DCE4] flex items-center justify-center transition-colors"
+                        >
+                            ×
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        data-action="open-orders-modal"
+                        class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-[#FFF5F8] hover:bg-[#FFE4EE] border border-[#F3DCE4] text-[#1A1A24] text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors"
+                    >
+                        <span>Recent Orders</span>
+                        <span id="header-orders-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#1A1A24] text-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN STOREFRONT VIEW (HERO + 3-COLUMN CATALOG)                        -->
+    <!-- ===================================================================== -->
+    <main id="main-store-view">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-b from-white via-[#FFF5F8] to-[#FFE4EE]/55 border-b border-[#F3DCE4]">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-11">
+                <div class="max-w-3xl mx-auto text-center space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border border-[#F3DCE4] shadow-2xs">
+                        <span class="w-2 h-2 rounded-full bg-[#BE185D]"></span>
+                        <span class="text-xs font-bold text-[#9D174D]">
+                            RJ Fashion House • Tailored Shirts &amp; Pants
+                        </span>
+                    </div>
+
+                    <h1 class="font-serif text-2xl sm:text-5xl font-bold text-[#1A1A24] leading-[1.15]">
+                        Everyday Shirts &amp; Tailored Pants in Crisp Craft
+                    </h1>
+
+                    <!-- Category Filter Pills: All, Shirts, Pants -->
+                    <div id="category-pills" role="tablist" aria-label="Filter catalog by category" class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                        <button type="button" data-action="select-category" data-category="All" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#1A1A24] text-white transition-all">
+                            All
+                        </button>
+                        <button type="button" data-action="select-category" data-category="Shirts" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#FFE4EE] text-[#1A1A24] border border-[#F3DCE4] transition-all">
+                            Shirts
+                        </button>
+                        <button type="button" data-action="select-category" data-category="Pants" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#FFE4EE] text-[#1A1A24] border border-[#F3DCE4] transition-all">
+                            Pants
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog & 3-Column Grid -->
+        <section id="catalog-section" class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-7 sm:py-11">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5 sm:mb-7 px-0.5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#BE185D]">Garment Collection</span>
+                    <h2 class="font-serif text-xl sm:text-3xl font-bold text-[#1A1A24]">Shirts &amp; Pants</h2>
+                    <p id="live-match-readout" role="status" aria-live="polite" class="text-xs sm:text-sm text-gray-700 font-medium mt-0.5">
+                        Showing 6 of 6 garments in All
+                    </p>
+                </div>
+
+                <!-- Sort Selector -->
+                <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-2xl border border-[#F3DCE4] w-fit">
+                    <label for="sort-select" class="text-xs font-bold text-gray-700">Sort:</label>
+                    <select id="sort-select" aria-label="Sort garments" class="text-xs sm:text-sm font-semibold text-[#1A1A24] bg-transparent outline-none cursor-pointer">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="discount-desc">Biggest Discount</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Strictly 3 Garments Per Row Across Mobile, Tablet & Desktop (grid-cols-3) -->
+            <div id="catalog-grid" class="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
+                <!-- Rendered via JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- DEDICATED FULL-PAGE PRODUCT DETAIL VIEW                               -->
+    <!-- ===================================================================== -->
+    <section id="product-detail-view" role="region" aria-labelledby="detail-title" class="hidden min-h-[calc(100vh-4.5rem)] bg-[#FFF5F8] fade-in">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+            <!-- Top Back Bar -->
+            <div class="mb-5">
+                <button
+                    type="button"
+                    data-action="close-detail-view"
+                    class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFE4EE] border border-[#F3DCE4] text-[#1A1A24] text-xs sm:text-sm font-bold inline-flex items-center gap-2 shadow-2xs transition-colors"
+                >
+                    <span aria-hidden="true">←</span>
+                    <span>Back to Store</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-[#F3DCE4] p-5 sm:p-8 lg:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    <!-- Garment Photo with Tap-to-Zoom Affordance -->
+                    <div class="lg:col-span-6">
+                        <div
+                            data-action="open-lightbox"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Tap photo to view full image"
+                            class="relative aspect-square rounded-3xl bg-[#FFF5F8] border border-[#F3DCE4] overflow-hidden cursor-zoom-in group focus:outline-none focus:ring-2 focus:ring-[#BE185D]"
+                        >
+                            <img
+                                id="detail-img"
+                                src=""
+                                onerror="this.style.display='none'; document.getElementById('detail-img-fallback').classList.remove('hidden');"
+                                alt=""
+                                class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                            >
+                            <div id="detail-img-fallback" class="hidden w-full h-full bg-gradient-to-br from-[#FFF5F8] to-[#FFE4EE] flex flex-col items-center justify-center p-6 text-center">
+                                <span id="detail-fallback-emoji" class="text-6xl mb-2">👔</span>
+                                <span id="detail-fallback-title" class="font-bold text-base text-[#1A1A24]"></span>
+                            </div>
+
+                            <span id="detail-category-badge" class="absolute top-4 left-4 bg-white/95 text-[#1A1A24] border border-[#F3DCE4] text-xs font-bold px-3 py-1 rounded-full pointer-events-none">
+                                Shirt
+                            </span>
+                            <span id="detail-discount-badge" class="absolute top-4 right-4 bg-[#FFE4EE] text-[#9D174D] border border-[#F3DCE4] text-xs font-bold px-3 py-1 rounded-full pointer-events-none">
+                                -44% OFF
+                            </span>
+                            <span class="absolute bottom-3.5 right-3.5 bg-white/95 text-[#1A1A24] border border-[#F3DCE4] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs inline-flex items-center gap-1.5 pointer-events-none">
+                                <span aria-hidden="true">🔍</span>
+                                <span>Tap photo to view full image</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Garment Specifications & Order Controls -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-1.5">
+                            <p id="detail-sku" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-500">RJ-SH-101</p>
+                            <h1 id="detail-title" class="font-serif text-2xl sm:text-4xl font-bold text-[#1A1A24] leading-tight">
+                                Garment Title
+                            </h1>
+                        </div>
+
+                        <!-- Pricing & Savings Box -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] space-y-2">
+                            <div class="flex flex-wrap items-baseline gap-3">
+                                <span id="detail-price" class="text-3xl font-bold text-[#9D174D]">৳590</span>
+                                <span id="detail-original-price" class="text-base line-through text-gray-400 font-semibold">৳1,050</span>
+                                <span id="detail-savings-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#FFE4EE] text-[#9D174D] border border-[#F3DCE4]">
+                                    Save ৳460
+                                </span>
+                            </div>
+                            <p class="text-xs text-gray-600 font-medium">
+                                Advance Payment via bKash, Nagad &amp; Rocket
+                            </p>
+                        </div>
+
+                        <!-- Fabric & Color -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-[#FFF5F8]/75 border border-[#F3DCE4]">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 block">Fabric</span>
+                                <span id="detail-fabric" class="text-sm font-bold text-[#1A1A24] mt-0.5 block">-</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-[#FFF5F8]/75 border border-[#F3DCE4]">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 block">Color</span>
+                                <span id="detail-color" class="text-sm font-bold text-[#1A1A24] mt-0.5 block">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Size Selector (M, L, XL) -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+                                Select Size
+                            </label>
+                            <div id="detail-size-options" class="flex items-center gap-2.5">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Primary Order Now CTA -->
+                        <div class="pt-2">
+                            <button
+                                type="button"
+                                data-action="order-from-detail"
+                                class="w-full py-3.5 px-6 rounded-2xl bg-[#1A1A24] hover:bg-gray-800 text-white text-sm sm:text-base font-bold transition-colors"
+                            >
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FULL-SCREEN IMAGE LIGHTBOX MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="image-lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden flex flex-col bg-gray-950/95 backdrop-blur-sm fade-in">
+        <!-- Lightbox Top Bar -->
+        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/15 bg-gray-950/85 text-white shrink-0 z-10">
+            <div class="min-w-0">
+                <p id="lightbox-sku" class="text-[11px] font-mono uppercase tracking-wider text-[#F472B6]">RJ-SH-101</p>
+                <h2 id="lightbox-title" class="font-serif text-sm sm:text-lg font-bold text-white truncate">Garment Full View</h2>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button
+                    type="button"
+                    id="lightbox-zoom-btn"
+                    data-action="toggle-lightbox-zoom"
+                    aria-label="Toggle image zoom"
+                    class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-colors"
+                >
+                    Zoom: 1x
+                </button>
+                <button
+                    type="button"
+                    data-action="close-lightbox"
+                    aria-label="Close full-screen image"
+                    class="px-3.5 py-2 rounded-xl bg-[#FFE4EE] hover:bg-[#F3DCE4] text-[#1A1A24] text-xs sm:text-sm font-bold transition-colors"
+                >
+                    × Close
+                </button>
+            </div>
+        </div>
+
+        <!-- Lightbox Uncropped Image Stage -->
+        <div id="lightbox-stage" data-action="close-lightbox" class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+            <div class="relative flex items-center justify-center max-w-full max-h-full">
+                <img
+                    id="lightbox-img"
+                    src=""
+                    onerror="this.style.display='none'; document.getElementById('lightbox-fallback').classList.remove('hidden');"
+                    alt=""
+                    class="max-w-[94vw] max-h-[82vh] w-auto h-auto object-contain rounded-2xl shadow-2xl transition-transform duration-200 select-none cursor-zoom-in"
+                >
+                <div id="lightbox-fallback" class="hidden w-72 h-72 sm:w-96 sm:h-96 rounded-3xl bg-gradient-to-br from-[#FFF5F8] to-[#FFE4EE] border border-[#F3DCE4] flex flex-col items-center justify-center p-6 text-center">
+                    <span id="lightbox-fallback-emoji" class="text-6xl mb-2">👔</span>
+                    <span id="lightbox-fallback-title" class="font-bold text-base text-[#1A1A24]"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ADVANCE PAYMENT CHECKOUT MODAL                                        -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div data-action="close-checkout" class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs"></div>
+
+        <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#F3DCE4] z-10 fade-in">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-[#FFF5F8]/95 backdrop-blur-xs px-5 py-4 border-b border-[#F3DCE4] flex items-center justify-between z-10">
+                <div>
+                    <h2 id="checkout-title" class="font-serif font-bold text-lg text-[#1A1A24]">Order Now — Advance Payment</h2>
+                    <p class="text-xs text-gray-600">bKash / Nagad: 01907213466 • Rocket: 01311311085</p>
+                </div>
+                <button type="button" data-action="close-checkout" aria-label="Close checkout" class="w-9 h-9 rounded-xl bg-white hover:bg-[#FFE4EE] border border-[#F3DCE4] text-[#1A1A24] font-bold flex items-center justify-center transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Selected Product Summary -->
+                <div class="p-4 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="checkout-sku" class="text-[11px] font-mono font-bold text-gray-500">RJ-SH-101</span>
+                                <span id="checkout-discount-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFE4EE] text-[#9D174D]">-44% OFF</span>
+                            </div>
+                            <h3 id="checkout-item-name" class="font-bold text-sm sm:text-base text-[#1A1A24] mt-0.5">Garment Name</h3>
+                            <p class="text-xs text-gray-700 mt-1 flex items-center flex-wrap gap-2">
+                                <span>Price:</span>
+                                <span id="checkout-original-price" class="line-through text-gray-400">৳1,050</span>
+                                <strong id="checkout-item-price" class="text-sm text-[#9D174D]">৳590</strong>
+                            </p>
+                        </div>
+
+                        <!-- Quantity Adjuster -->
+                        <div class="flex items-center gap-1.5 bg-white border border-[#F3DCE4] rounded-xl p-1 shrink-0">
+                            <button type="button" data-action="adjust-qty" data-delta="-1" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg bg-[#FFF5F8] hover:bg-[#FFE4EE] font-bold text-[#1A1A24]">-</button>
+                            <span id="checkout-qty" class="w-6 text-center text-sm font-bold text-[#1A1A24]">1</span>
+                            <button type="button" data-action="adjust-qty" data-delta="1" aria-label="Increase quantity" class="w-7 h-7 rounded-lg bg-[#FFF5F8] hover:bg-[#FFE4EE] font-bold text-[#1A1A24]">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Size Selection inside Modal -->
+                    <div>
+                        <label class="block text-xs font-bold text-gray-800 mb-1.5">Chosen Size:</label>
+                        <div id="checkout-size-options" class="flex items-center gap-2">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Total Payable -->
+                    <div class="pt-2.5 border-t border-[#F3DCE4] flex items-center justify-between">
+                        <div>
+                            <span class="text-xs sm:text-sm font-bold text-gray-800 block">Total Advance Payable:</span>
+                            <span id="checkout-original-total" class="text-[11px] line-through text-gray-400">Was ৳1,050</span>
+                        </div>
+                        <span id="checkout-total-amount" class="text-xl font-bold text-[#9D174D]">৳590</span>
+                    </div>
+                </div>
+
+                <!-- Payment Channels with One-Click Copy Buttons -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-800">
+                        Advance Payment Numbers (Tap Copy)
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="p-2.5 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] flex items-center justify-between gap-1.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase text-[#9D174D] block">bKash</span>
+                                <span class="font-mono font-bold text-xs text-[#1A1A24]">01907213466</span>
+                            </div>
+                            <button type="button" data-action="copy-number" data-number="01907213466" data-label="bKash" class="px-2.5 py-1 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] text-white text-[11px] font-bold transition-colors shrink-0">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="p-2.5 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] flex items-center justify-between gap-1.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase text-[#9D174D] block">Nagad</span>
+                                <span class="font-mono font-bold text-xs text-[#1A1A24]">01907213466</span>
+                            </div>
+                            <button type="button" data-action="copy-number" data-number="01907213466" data-label="Nagad" class="px-2.5 py-1 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] text-white text-[11px] font-bold transition-colors shrink-0">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="p-2.5 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] flex items-center justify-between gap-1.5">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase text-[#9D174D] block">Rocket</span>
+                                <span class="font-mono font-bold text-xs text-[#1A1A24]">01311311085</span>
+                            </div>
+                            <button type="button" data-action="copy-number" data-number="01311311085" data-label="Rocket" class="px-2.5 py-1 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] text-white text-[11px] font-bold transition-colors shrink-0">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selector Tabs -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <button type="button" id="pay-tab-bKash" data-action="select-payment" data-method="bKash" class="py-2 px-3 rounded-xl text-xs font-bold bg-[#1A1A24] text-white transition-all">
+                            bKash
+                        </button>
+                        <button type="button" id="pay-tab-Nagad" data-action="select-payment" data-method="Nagad" class="py-2 px-3 rounded-xl text-xs font-bold bg-white hover:bg-[#FFF5F8] text-[#1A1A24] border border-[#F3DCE4] transition-all">
+                            Nagad
+                        </button>
+                        <button type="button" id="pay-tab-Rocket" data-action="select-payment" data-method="Rocket" class="py-2 px-3 rounded-xl text-xs font-bold bg-white hover:bg-[#FFF5F8] text-[#1A1A24] border border-[#F3DCE4] transition-all">
+                            Rocket
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-gray-700 leading-relaxed bg-[#FFE4EE]/55 px-3.5 py-2.5 rounded-xl border border-[#F3DCE4]">
+                        Send <strong id="pay-amount-text" class="text-[#1A1A24]">৳590</strong> via <strong id="pay-method-text" class="text-[#9D174D]">bKash</strong> to <strong id="pay-number-text" class="font-mono text-[#1A1A24]">01907213466</strong>, then fill in your details below.
+                    </p>
+                </div>
+
+                <!-- Customer & Transaction Form -->
+                <form id="advance-order-form" class="space-y-3.5" novalidate>
+                    <div>
+                        <label for="order-name" class="block text-xs font-bold text-gray-700 mb-1">Customer Name *</label>
+                        <input type="text" id="order-name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none">
+                    </div>
+
+                    <div>
+                        <label for="order-address" class="block text-xs font-bold text-gray-700 mb-1">Delivery Address *</label>
+                        <textarea id="order-address" required rows="2" placeholder="House, road, area, city/district" class="w-full px-3.5 py-2 text-sm bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="order-sender-number" class="block text-xs font-bold text-gray-700 mb-1">Sender Mobile Number *</label>
+                            <input type="tel" id="order-sender-number" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none">
+                        </div>
+                        <div>
+                            <label for="order-trxid" class="block text-xs font-bold text-gray-700 mb-1">Transaction ID (TrxID) *</label>
+                            <input type="text" id="order-trxid" required placeholder="e.g. TRX9482KLM" class="w-full px-3.5 py-2.5 text-sm font-mono uppercase bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none">
+                        </div>
+                    </div>
+
+                    <p id="form-error-msg" class="hidden text-xs font-bold text-[#9D174D] bg-[#FFE4EE] border border-[#F3DCE4] px-3 py-2 rounded-xl"></p>
+
+                    <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-[#1A1A24] hover:bg-gray-800 text-white text-sm font-bold transition-all">
+                        Confirm Advance Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ORDER CONFIRMATION MODAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div data-action="close-confirmation" class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-[#F3DCE4] z-10 fade-in">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFE4EE] border border-[#F3DCE4] text-[#9D174D] flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                ✓
+            </div>
+            <h3 id="confirmation-title" class="font-serif text-2xl font-bold text-[#1A1A24]">Order Confirmed</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                Order ID: <strong id="conf-order-id" class="font-mono text-[#1A1A24]">#RJ-0000</strong>
+            </p>
+            <div id="conf-summary-box" class="my-4 p-4 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] text-left text-xs text-gray-700 space-y-1.5">
+                <!-- Populated by JS -->
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" data-action="view-orders-from-conf" class="flex-1 py-2.5 px-4 rounded-xl bg-[#FFE4EE] hover:bg-[#F3DCE4] text-[#9D174D] font-bold text-xs sm:text-sm transition-colors">
+                    View Recent Orders
+                </button>
+                <button type="button" data-action="close-confirmation" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1A1A24] hover:bg-gray-800 text-white font-bold text-xs sm:text-sm transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- RECENT ORDERS MODAL                                                   -->
+    <!-- ===================================================================== -->
+    <div id="recent-orders-modal" role="dialog" aria-modal="true" aria-labelledby="recent-orders-modal-title" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div data-action="close-orders-modal" class="fixed inset-0 bg-gray-900/50 backdrop-blur-xs"></div>
+        <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#F3DCE4] z-10 fade-in">
+            <div class="sticky top-0 bg-[#FFF5F8]/95 backdrop-blur-xs px-5 py-4 border-b border-[#F3DCE4] flex items-center justify-between z-10">
+                <div>
+                    <h2 id="recent-orders-modal-title" class="font-serif font-bold text-lg sm:text-xl text-[#1A1A24]">Recent Orders</h2>
+                    <p id="orders-modal-subtitle" class="text-xs text-gray-600">0 orders placed in this session</p>
+                </div>
+                <button type="button" data-action="close-orders-modal" aria-label="Close recent orders" class="w-9 h-9 rounded-xl bg-white hover:bg-[#FFE4EE] border border-[#F3DCE4] text-[#1A1A24] font-bold flex items-center justify-center transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <div id="recent-orders-list" class="p-5 sm:p-6">
+                <!-- Rendered via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MINIMAL FOOTER                                                        -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white border-t border-[#F3DCE4] py-6 pb-20 text-center text-xs text-gray-600">
+        <p class="font-serif font-bold text-[#1A1A24] text-sm">RJ Fashion House</p>
+        <p class="mt-0.5">Tailored Shirts &amp; Pants • Advance Payment via bKash, Nagad &amp; Rocket</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- COMPACT FLOATING BOTTOM-RIGHT WHATSAPP SUPPORT PILL                   -->
+    <!-- ===================================================================== -->
+    <a
+        href="https://wa.me/8801907213466?text=Hello%20RJ%20Fashion%20House%2C%20I%20need%20support%20with%20my%20order."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Support"
+        style="bottom: 14px; right: 12px; z-index: 45;"
+        class="fixed inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 hover:bg-[#FFF5F8] backdrop-blur-md border border-[#F3DCE4] shadow-md hover:shadow-lg text-[#1A1A24] hover:text-[#BE185D] transition-all group"
+    >
+        <span class="w-5 h-5 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+        </span>
+        <span class="text-[11px] font-semibold tracking-tight whitespace-nowrap">WhatsApp Support</span>
+    </a>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-14 right-3 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STOREFRONT APPLICATION SCRIPT                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const SIZES = ['M', 'L', 'XL'];
+
+            const PAYMENT_NUMBERS = {
+                bKash: '01907213466',
+                Nagad: '01907213466',
+                Rocket: '01311311085'
+            };
+
+            // Garment-only catalog (3 Shirts + 3 Pants)
+            const GARMENTS = [
+                {
+                    id: 'rj-sh-101',
+                    sku: 'RJ-SH-101',
+                    title: 'Crisp Ivory Cotton Oxford Shirt',
+                    category: 'Shirt',
+                    filterGroup: 'Shirts',
+                    fabric: '100% Combed Cotton Oxford',
+                    color: 'Crisp Ivory',
+                    tags: ['formal', 'casual', 'office', 'cotton', 'white', 'ivory', 'oxford', 'shirt'],
+                    sizes: SIZES,
+                    originalPrice: 1050,
+                    price: 590,
+                    img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👔'
+                },
+                {
+                    id: 'rj-sh-102',
+                    sku: 'RJ-SH-102',
+                    title: 'Sky Blue Chambray Casual Shirt',
+                    category: 'Shirt',
+                    filterGroup: 'Shirts',
+                    fabric: 'Soft Washed Chambray',
+                    color: 'Sky Blue',
+                    tags: ['casual', 'chambray', 'blue', 'denim shirt', 'everyday', 'shirt'],
+                    sizes: SIZES,
+                    originalPrice: 1150,
+                    price: 650,
+                    img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👔'
+                },
+                {
+                    id: 'rj-sh-103',
+                    sku: 'RJ-SH-103',
+                    title: 'Petal Pink Linen-Blend Shirt',
+                    category: 'Shirt',
+                    filterGroup: 'Shirts',
+                    fabric: 'Linen Cotton Blend',
+                    color: 'Petal Pink',
+                    tags: ['linen', 'pink', 'summer', 'breathable', 'casual', 'shirt'],
+                    sizes: SIZES,
+                    originalPrice: 1200,
+                    price: 680,
+                    img: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👔'
+                },
+                {
+                    id: 'rj-pt-201',
+                    sku: 'RJ-PT-201',
+                    title: 'Warm Khaki Stretch Chino Pant',
+                    category: 'Pant',
+                    filterGroup: 'Pants',
+                    fabric: 'Stretch Cotton Twill',
+                    color: 'Warm Khaki',
+                    tags: ['chino', 'khaki', 'stretch', 'casual', 'trouser', 'pant'],
+                    sizes: SIZES,
+                    originalPrice: 1250,
+                    price: 690,
+                    img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👖'
+                },
+                {
+                    id: 'rj-pt-202',
+                    sku: 'RJ-PT-202',
+                    title: 'Classic Indigo Straight Denim Pant',
+                    category: 'Pant',
+                    filterGroup: 'Pants',
+                    fabric: 'Soft Denim Twill',
+                    color: 'Indigo Blue',
+                    tags: ['jeans', 'denim', 'indigo', 'blue', 'straight', 'pant'],
+                    sizes: SIZES,
+                    originalPrice: 1450,
+                    price: 790,
+                    img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👖'
+                },
+                {
+                    id: 'rj-pt-203',
+                    sku: 'RJ-PT-203',
+                    title: 'Soft Charcoal Tailored Formal Pant',
+                    category: 'Pant',
+                    filterGroup: 'Pants',
+                    fabric: 'Poly-Viscose Twill',
+                    color: 'Soft Charcoal',
+                    tags: ['formal', 'office', 'trouser', 'charcoal', 'grey', 'pant'],
+                    sizes: SIZES,
+                    originalPrice: 1300,
+                    price: 740,
+                    img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=80',
+                    fallbackEmoji: '👖'
+                }
+            ];
+
+            // --- APPLICATION STATE ---
+            const state = {
+                selectedCategory: 'All',
+                searchQuery: '',
+                sortBy: 'featured',
+                selectedSizes: {},
+                detailProductId: null,
+                lightboxZoomed: false,
+                recentOrders: [],
+                checkout: {
+                    productId: null,
+                    size: 'M',
+                    qty: 1,
+                    paymentMethod: 'bKash'
+                }
+            };
+
+            GARMENTS.forEach(item => {
+                state.selectedSizes[item.id] = 'M';
+            });
+
+            // --- HELPERS ---
+            function escapeHTML(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function formatBDT(amount) {
+                return '৳' + Number(amount).toLocaleString('en-US');
+            }
+
+            function getDiscountPercent(item) {
+                if (!item.originalPrice || item.originalPrice <= item.price) return 0;
+                return Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100);
+            }
+
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                toast.className = 'bg-[#1A1A24] text-white px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold border border-white/10 fade-in';
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => toast.remove(), 260);
+                }, 2200);
+            }
+
+            function copyText(text, label) {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label} (${text}) copied!`);
+                } catch (err) {
+                    showToast(`Number: ${text}`);
+                }
+                document.body.removeChild(textArea);
+            }
+
+            // --- FILTERING & CATALOG RENDERING ---
+            function getFilteredGarments() {
+                const query = state.searchQuery.trim().toLowerCase();
+
+                let list = GARMENTS.filter(item => {
+                    const catMatch = state.selectedCategory === 'All' || item.filterGroup === state.selectedCategory;
+                    if (!catMatch) return false;
+                    if (!query) return true;
+
+                    const haystack = [
+                        item.sku,
+                        item.title,
+                        item.category,
+                        item.filterGroup,
+                        item.fabric,
+                        item.color,
+                        item.tags.join(' '),
+                        item.sizes.join(' ')
+                    ].join(' ').toLowerCase();
+
+                    return haystack.includes(query);
+                });
+
+                if (state.sortBy === 'price-asc') {
+                    list = list.slice().sort((a, b) => a.price - b.price);
+                } else if (state.sortBy === 'price-desc') {
+                    list = list.slice().sort((a, b) => b.price - a.price);
+                } else if (state.sortBy === 'discount-desc') {
+                    list = list.slice().sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a));
+                }
+
+                return list;
+            }
+
+            function syncSearchAndCategoryUI(matchCount) {
+                const clearBtn = document.getElementById('clear-search-btn');
+                if (clearBtn) {
+                    if (state.searchQuery.trim().length > 0) {
+                        clearBtn.classList.remove('hidden');
+                    } else {
+                        clearBtn.classList.add('hidden');
+                    }
+                }
+
+                document.querySelectorAll('.cat-pill').forEach(btn => {
+                    const cat = btn.getAttribute('data-category');
+                    if (cat === state.selectedCategory) {
+                        btn.className = 'cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#1A1A24] text-white transition-all';
+                    } else {
+                        btn.className = 'cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white hover:bg-[#FFE4EE] text-[#1A1A24] border border-[#F3DCE4] transition-all';
+                    }
+                });
+
+                const readout = document.getElementById('live-match-readout');
+                if (readout) {
+                    const qText = state.searchQuery.trim() ? ` matching "${state.searchQuery.trim()}"` : '';
+                    readout.textContent = `Showing ${matchCount} of ${GARMENTS.length} garments in ${state.selectedCategory}${qText}`;
+                }
+            }
+
+            function renderCatalog() {
+                const grid = document.getElementById('catalog-grid');
+                if (!grid) return;
+
+                const items = getFilteredGarments();
+                syncSearchAndCategoryUI(items.length);
+
+                if (items.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-3 bg-white rounded-3xl border border-[#F3DCE4] p-8 sm:p-12 text-center space-y-3">
+                            <p class="font-serif text-lg sm:text-2xl font-bold text-[#1A1A24]">No matching shirts or pants found</p>
+                            <p class="text-xs sm:text-sm text-gray-600">Try clearing your search or switching back to All.</p>
+                            <button type="button" data-action="reset-store" class="px-5 py-2.5 rounded-2xl bg-[#1A1A24] text-white text-xs sm:text-sm font-bold hover:bg-gray-800 transition-colors">
+                                Show All Garments
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = items.map(item => {
+                    const activeSize = state.selectedSizes[item.id] || 'M';
+                    const discountPct = getDiscountPercent(item);
+
+                    const sizeButtons = SIZES.map(sz => {
+                        const isSelected = sz === activeSize;
+                        const cls = isSelected
+                            ? 'bg-[#1A1A24] text-white border-[#1A1A24]'
+                            : 'bg-[#FFF5F8] hover:bg-[#FFE4EE] text-[#1A1A24] border-[#F3DCE4]';
+                        return `
+                            <button
+                                type="button"
+                                data-action="select-card-size"
+                                data-id="${item.id}"
+                                data-size="${sz}"
+                                aria-pressed="${isSelected}"
+                                class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[10px] sm:text-xs font-bold border transition-colors ${cls}"
+                            >
+                                ${sz}
+                            </button>
+                        `;
+                    }).join('');
+
+                    return `
+                        <article class="bg-white rounded-2xl sm:rounded-3xl border border-[#F3DCE4] overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
+                            <!-- Garment Photo (Click opens Full-Page Product Detail View) -->
+                            <div
+                                data-action="open-detail"
+                                data-id="${item.id}"
+                                role="button"
+                                tabindex="0"
+                                aria-label="View full details for ${escapeHTML(item.title)}"
+                                class="relative aspect-square bg-[#FFF5F8] overflow-hidden cursor-pointer group"
+                            >
+                                <img
+                                    src="${item.img}"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                    alt="${escapeHTML(item.title)}"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                >
+                                <div class="hidden w-full h-full bg-gradient-to-br from-[#FFF5F8] to-[#FFE4EE] flex flex-col items-center justify-center p-2 text-center">
+                                    <span class="text-2xl sm:text-4xl">${item.fallbackEmoji}</span>
+                                    <span class="text-[10px] sm:text-xs font-bold text-[#1A1A24] mt-1 line-clamp-2">${escapeHTML(item.title)}</span>
+                                </div>
+
+                                <span class="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 bg-white/95 text-[#1A1A24] border border-[#F3DCE4] text-[9px] sm:text-[11px] font-bold px-1.5 sm:px-2.5 py-0.5 rounded-full">
+                                    ${escapeHTML(item.category)}
+                                </span>
+                                <span class="absolute top-1.5 right-1.5 sm:top-3 sm:right-3 bg-[#FFE4EE] text-[#9D174D] border border-[#F3DCE4] text-[9px] sm:text-[11px] font-bold px-1.5 sm:px-2.5 py-0.5 rounded-full">
+                                    -${discountPct}% OFF
+                                </span>
+                            </div>
+
+                            <!-- Card Details -->
+                            <div class="p-2 sm:p-4 lg:p-5 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
+                                <div>
+                                    <div class="flex items-center justify-between gap-1 text-[9px] sm:text-[11px] text-gray-500 font-semibold">
+                                        <span class="font-mono">${escapeHTML(item.sku)}</span>
+                                        <span class="truncate text-[#BE185D]">${escapeHTML(item.color)}</span>
+                                    </div>
+
+                                    <h3
+                                        data-action="open-detail"
+                                        data-id="${item.id}"
+                                        role="button"
+                                        tabindex="0"
+                                        class="font-bold text-xs sm:text-base text-[#1A1A24] hover:text-[#BE185D] transition-colors cursor-pointer line-clamp-2 mt-0.5 leading-snug"
+                                    >
+                                        ${escapeHTML(item.title)}
+                                    </h3>
+                                    <p class="text-[10px] sm:text-xs text-gray-500 truncate mt-0.5">${escapeHTML(item.fabric)}</p>
+
+                                    <!-- Was / Now BDT Price -->
+                                    <div class="flex flex-wrap items-baseline gap-1 sm:gap-2 mt-1.5">
+                                        <span class="text-[10px] sm:text-xs line-through text-gray-400 font-medium">${formatBDT(item.originalPrice)}</span>
+                                        <span class="text-sm sm:text-lg font-bold text-[#9D174D]">${formatBDT(item.price)}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Inline Size Selector + Order Now Button -->
+                                <div class="space-y-2 pt-1.5 border-t border-[#FFF5F8]">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] sm:text-xs font-bold text-gray-600 hidden sm:inline">Size:</span>
+                                        <div class="flex items-center gap-1 w-full sm:w-auto justify-between sm:justify-end">
+                                            ${sizeButtons}
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        data-action="order-card"
+                                        data-id="${item.id}"
+                                        class="w-full py-2 sm:py-2.5 px-2 sm:px-4 rounded-xl sm:rounded-2xl bg-[#1A1A24] hover:bg-gray-800 text-white text-[11px] sm:text-xs font-bold transition-colors"
+                                    >
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            // --- FULL-PAGE PRODUCT DETAIL VIEW ---
+            function openProductDetail(productId) {
+                const product = GARMENTS.find(p => p.id === productId);
+                if (!product) return;
+
+                state.detailProductId = product.id;
+                const activeSize = state.selectedSizes[product.id] || 'M';
+                const discountPct = getDiscountPercent(product);
+                const savings = product.originalPrice - product.price;
+
+                const imgEl = document.getElementById('detail-img');
+                const fallbackEl = document.getElementById('detail-img-fallback');
+                if (imgEl && fallbackEl) {
+                    fallbackEl.classList.add('hidden');
+                    imgEl.style.display = '';
+                    imgEl.src = product.img;
+                    imgEl.alt = `${product.title} (${product.color})`;
+                }
+
+                document.getElementById('detail-fallback-emoji').textContent = product.fallbackEmoji;
+                document.getElementById('detail-fallback-title').textContent = product.title;
+                document.getElementById('detail-category-badge').textContent = product.category;
+                document.getElementById('detail-discount-badge').textContent = `-${discountPct}% OFF`;
+                document.getElementById('detail-sku').textContent = product.sku;
+                document.getElementById('detail-title').textContent = product.title;
+                document.getElementById('detail-price').textContent = formatBDT(product.price);
+                document.getElementById('detail-original-price').textContent = formatBDT(product.originalPrice);
+                document.getElementById('detail-savings-badge').textContent = `Save ${formatBDT(savings)}`;
+                document.getElementById('detail-fabric').textContent = product.fabric;
+                document.getElementById('detail-color').textContent = product.color;
+
+                renderDetailSizeOptions(product.id, activeSize);
+
+                document.getElementById('main-store-view').classList.add('hidden');
+                document.getElementById('product-detail-view').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function renderDetailSizeOptions(productId, activeSize) {
+                const container = document.getElementById('detail-size-options');
+                if (!container) return;
+                container.innerHTML = SIZES.map(sz => {
+                    const isSelected = sz === activeSize;
+                    const cls = isSelected
+                        ? 'bg-[#1A1A24] text-white border-[#1A1A24]'
+                        : 'bg-[#FFF5F8] hover:bg-[#FFE4EE] text-[#1A1A24] border-[#F3DCE4]';
+                    return `
+                        <button
+                            type="button"
+                            data-action="select-detail-size"
+                            data-id="${productId}"
+                            data-size="${sz}"
+                            aria-pressed="${isSelected}"
+                            class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-colors ${cls}"
+                        >
+                            ${sz}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function closeProductDetail() {
+                closeImageLightbox();
+                state.detailProductId = null;
+                document.getElementById('product-detail-view').classList.add('hidden');
+                document.getElementById('main-store-view').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // --- FULL-SCREEN IMAGE LIGHTBOX ---
+            function openImageLightbox() {
+                const product = GARMENTS.find(p => p.id === state.detailProductId);
+                if (!product) return;
+
+                state.lightboxZoomed = false;
+                const modal = document.getElementById('image-lightbox-modal');
+                const imgEl = document.getElementById('lightbox-img');
+                const fallbackEl = document.getElementById('lightbox-fallback');
+                const zoomBtn = document.getElementById('lightbox-zoom-btn');
+
+                if (imgEl && fallbackEl) {
+                    fallbackEl.classList.add('hidden');
+                    imgEl.style.display = '';
+                    imgEl.src = product.img;
+                    imgEl.alt = `${product.title} - Full Image`;
+                    imgEl.style.transform = 'scale(1)';
+                    imgEl.classList.remove('cursor-zoom-out');
+                    imgEl.classList.add('cursor-zoom-in');
+                }
+
+                if (zoomBtn) zoomBtn.textContent = 'Zoom: 1x';
+                document.getElementById('lightbox-sku').textContent = product.sku;
+                document.getElementById('lightbox-title').textContent = `${product.title} • ${product.color}`;
+                document.getElementById('lightbox-fallback-emoji').textContent = product.fallbackEmoji;
+                document.getElementById('lightbox-fallback-title').textContent = product.title;
+
+                modal.classList.remove('hidden');
+            }
+
+            function toggleImageLightboxZoom() {
+                const imgEl = document.getElementById('lightbox-img');
+                const zoomBtn = document.getElementById('lightbox-zoom-btn');
+                if (!imgEl || imgEl.style.display === 'none') return;
+
+                state.lightboxZoomed = !state.lightboxZoomed;
+                if (state.lightboxZoomed) {
+                    imgEl.style.transform = 'scale(1.75)';
+                    imgEl.classList.remove('cursor-zoom-in');
+                    imgEl.classList.add('cursor-zoom-out');
+                    if (zoomBtn) zoomBtn.textContent = 'Zoom: 1.75x';
+                } else {
+                    imgEl.style.transform = 'scale(1)';
+                    imgEl.classList.remove('cursor-zoom-out');
+                    imgEl.classList.add('cursor-zoom-in');
+                    if (zoomBtn) zoomBtn.textContent = 'Zoom: 1x';
+                }
+            }
+
+            function closeImageLightbox() {
+                state.lightboxZoomed = false;
+                document.getElementById('image-lightbox-modal').classList.add('hidden');
+            }
+
+            // --- ADVANCE PAYMENT CHECKOUT MODAL ---
+            function openCheckoutModal(productId, chosenSize) {
+                const product = GARMENTS.find(p => p.id === productId);
+                if (!product) return;
+
+                state.checkout.productId = product.id;
+                state.checkout.size = chosenSize || state.selectedSizes[product.id] || 'M';
+                state.checkout.qty = 1;
+
+                const errEl = document.getElementById('form-error-msg');
+                if (errEl) errEl.classList.add('hidden');
+
+                syncCheckoutUI();
+                document.getElementById('checkout-modal').classList.remove('hidden');
+            }
+
+            function syncCheckoutUI() {
+                const product = GARMENTS.find(p => p.id === state.checkout.productId);
+                if (!product) return;
+
+                const discountPct = getDiscountPercent(product);
+                const totalOffer = product.price * state.checkout.qty;
+                const totalOriginal = product.originalPrice * state.checkout.qty;
+                const activeNumber = PAYMENT_NUMBERS[state.checkout.paymentMethod];
+
+                document.getElementById('checkout-sku').textContent = product.sku;
+                document.getElementById('checkout-discount-badge').textContent = `-${discountPct}% OFF`;
+                document.getElementById('checkout-item-name').textContent = product.title;
+                document.getElementById('checkout-original-price').textContent = formatBDT(product.originalPrice);
+                document.getElementById('checkout-item-price').textContent = formatBDT(product.price);
+                document.getElementById('checkout-qty').textContent = String(state.checkout.qty);
+                document.getElementById('checkout-original-total').textContent = `Was ${formatBDT(totalOriginal)}`;
+                document.getElementById('checkout-total-amount').textContent = formatBDT(totalOffer);
+
+                document.getElementById('pay-amount-text').textContent = formatBDT(totalOffer);
+                document.getElementById('pay-method-text').textContent = state.checkout.paymentMethod;
+                document.getElementById('pay-number-text').textContent = activeNumber;
+
+                // Size buttons in checkout modal
+                const sizeWrap = document.getElementById('checkout-size-options');
+                sizeWrap.innerHTML = SIZES.map(sz => {
+                    const isSelected = sz === state.checkout.size;
+                    const cls = isSelected
+                        ? 'bg-[#1A1A24] text-white border-[#1A1A24]'
+                        : 'bg-white hover:bg-[#FFE4EE] text-[#1A1A24] border-[#F3DCE4]';
+                    return `
+                        <button
+                            type="button"
+                            data-action="select-checkout-size"
+                            data-size="${sz}"
+                            class="px-4 py-1.5 rounded-xl text-xs font-bold border transition-colors ${cls}"
+                        >
+                            ${sz}
+                        </button>
+                    `;
+                }).join('');
+
+                // Payment method tabs
+                ['bKash', 'Nagad', 'Rocket'].forEach(method => {
+                    const btn = document.getElementById(`pay-tab-${method}`);
+                    if (!btn) return;
+                    if (method === state.checkout.paymentMethod) {
+                        btn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-[#1A1A24] text-white transition-all';
+                    } else {
+                        btn.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-white hover:bg-[#FFF5F8] text-[#1A1A24] border border-[#F3DCE4] transition-all';
+                    }
+                });
+            }
+
+            function closeCheckoutModal() {
+                document.getElementById('checkout-modal').classList.add('hidden');
+            }
+
+            // --- RECENT ORDERS MODAL & IN-MEMORY STATE ---
+            function renderRecentOrders() {
+                const count = state.recentOrders.length;
+                document.getElementById('header-orders-badge').textContent = String(count);
+                document.getElementById('orders-modal-subtitle').textContent =
+                    `${count} ${count === 1 ? 'order' : 'orders'} placed in this session`;
+
+                const listEl = document.getElementById('recent-orders-list');
+                if (!listEl) return;
+
+                if (count === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-10 px-4 rounded-2xl bg-[#FFF5F8] border border-dashed border-[#F3DCE4] text-xs sm:text-sm text-gray-600">
+                            No orders placed yet. Select any shirt or pant and click <strong>Order Now</strong> to place an advance order.
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = `
+                    <div class="space-y-3">
+                        ${state.recentOrders.map(order => `
+                            <div class="p-4 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-xs text-[#9D174D] bg-[#FFE4EE] px-2.5 py-1 rounded-full">${escapeHTML(order.orderId)}</span>
+                                    <span class="text-xs font-bold text-[#1A1A24]">${escapeHTML(order.paymentMethod)} • ${formatBDT(order.total)}</span>
+                                </div>
+                                <p class="font-bold text-sm text-[#1A1A24]">
+                                    ${escapeHTML(order.productTitle)} <span class="text-xs font-semibold text-gray-600">(Size: ${escapeHTML(order.size)}, Qty: ${order.qty})</span>
+                                </p>
+                                <div class="text-xs text-gray-700 grid grid-cols-1 sm:grid-cols-2 gap-1 pt-1 border-t border-[#F3DCE4]">
+                                    <p><strong>Customer:</strong> ${escapeHTML(order.customerName)}</p>
+                                    <p><strong>Sender:</strong> ${escapeHTML(order.senderNumber)}</p>
+                                    <p><strong>TrxID:</strong> <span class="font-mono font-bold text-[#1A1A24]">${escapeHTML(order.trxId)}</span></p>
+                                    <p><strong>Time:</strong> ${escapeHTML(order.timestamp)}</p>
+                                    <p class="sm:col-span-2"><strong>Address:</strong> ${escapeHTML(order.address)}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            function openRecentOrdersModal() {
+                renderRecentOrders();
+                document.getElementById('recent-orders-modal').classList.remove('hidden');
+            }
+
+            function closeRecentOrdersModal() {
+                document.getElementById('recent-orders-modal').classList.add('hidden');
+            }
+
+            // --- EVENT LISTENERS ---
+            const searchInput = document.getElementById('live-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    state.searchQuery = e.target.value;
+                    if (state.detailProductId) {
+                        closeProductDetail();
+                    }
+                    renderCatalog();
+                });
+            }
+
+            const sortSelect = document.getElementById('sort-select');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function (e) {
+                    state.sortBy = e.target.value;
+                    renderCatalog();
+                });
+            }
+
+            const orderForm = document.getElementById('advance-order-form');
+            if (orderForm) {
+                orderForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const product = GARMENTS.find(p => p.id === state.checkout.productId);
+                    if (!product) return;
+
+                    const name = document.getElementById('order-name').value.trim();
+                    const address = document.getElementById('order-address').value.trim();
+                    const senderNumber = document.getElementById('order-sender-number').value.trim();
+                    const trxId = document.getElementById('order-trxid').value.trim().toUpperCase();
+                    const errEl = document.getElementById('form-error-msg');
+
+                    if (!name || !address || !senderNumber || !trxId) {
+                        errEl.textContent = 'Please complete Customer Name, Delivery Address, Sender Mobile Number, and Transaction ID (TrxID).';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    if (!/^01\d{9}$/.test(senderNumber.replace(/[\s-]/g, ''))) {
+                        errEl.textContent = 'Please enter a valid 11-digit Bangladeshi mobile number starting with 01.';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    errEl.classList.add('hidden');
+
+                    const orderId = '#RJ-' + Math.floor(1000 + Math.random() * 9000);
+                    const total = product.price * state.checkout.qty;
+                    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    const newOrder = {
+                        orderId,
+                        productTitle: product.title,
+                        sku: product.sku,
+                        size: state.checkout.size,
+                        qty: state.checkout.qty,
+                        total,
+                        paymentMethod: state.checkout.paymentMethod,
+                        receiverNumber: PAYMENT_NUMBERS[state.checkout.paymentMethod],
+                        customerName: name,
+                        address,
+                        senderNumber,
+                        trxId,
+                        timestamp: nowStr
+                    };
+
+                    state.recentOrders.unshift(newOrder);
+                    renderRecentOrders();
+
+                    orderForm.reset();
+                    closeCheckoutModal();
+
+                    document.getElementById('conf-order-id').textContent = orderId;
+                    document.getElementById('conf-summary-box').innerHTML = `
+                        <p><strong>Item:</strong> ${escapeHTML(newOrder.productTitle)} (Size ${escapeHTML(newOrder.size)} × ${newOrder.qty})</p>
+                        <p><strong>Paid Amount:</strong> ${formatBDT(newOrder.total)} via ${escapeHTML(newOrder.paymentMethod)}</p>
+                        <p><strong>Sender Number:</strong> ${escapeHTML(newOrder.senderNumber)}</p>
+                        <p><strong>TrxID:</strong> <span class="font-mono font-bold text-[#1A1A24]">${escapeHTML(newOrder.trxId)}</span></p>
+                        <p><strong>Delivery To:</strong> ${escapeHTML(newOrder.customerName)}, ${escapeHTML(newOrder.address)}</p>
+                    `;
+                    document.getElementById('confirmation-modal').classList.remove('hidden');
+                });
+            }
+
+            // Delegated Click Handler
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.id === 'lightbox-img') {
+                    e.stopPropagation();
+                    toggleImageLightboxZoom();
+                    return;
+                }
+
+                const actionEl = e.target.closest('[data-action]');
+                if (!actionEl) return;
+
+                const action = actionEl.getAttribute('data-action');
+
+                if (action === 'reset-store') {
+                    state.selectedCategory = 'All';
+                    state.searchQuery = '';
+                    state.sortBy = 'featured';
+                    if (searchInput) searchInput.value = '';
+                    if (sortSelect) sortSelect.value = 'featured';
+                    if (state.detailProductId) closeProductDetail();
+                    renderCatalog();
+                } else if (action === 'clear-search') {
+                    state.searchQuery = '';
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.focus();
+                    }
+                    renderCatalog();
+                } else if (action === 'select-category') {
+                    state.selectedCategory = actionEl.getAttribute('data-category') || 'All';
+                    if (state.detailProductId) closeProductDetail();
+                    renderCatalog();
+                } else if (action === 'select-card-size') {
+                    e.stopPropagation();
+                    const id = actionEl.getAttribute('data-id');
+                    const sz = actionEl.getAttribute('data-size');
+                    state.selectedSizes[id] = sz;
+                    renderCatalog();
+                } else if (action === 'open-detail') {
+                    const id = actionEl.getAttribute('data-id');
+                    openProductDetail(id);
+                } else if (action === 'close-detail-view') {
+                    closeProductDetail();
+                } else if (action === 'open-lightbox') {
+                    e.stopPropagation();
+                    openImageLightbox();
+                } else if (action === 'toggle-lightbox-zoom') {
+                    e.stopPropagation();
+                    toggleImageLightboxZoom();
+                } else if (action === 'close-lightbox') {
+                    closeImageLightbox();
+                } else if (action === 'select-detail-size') {
+                    const id = actionEl.getAttribute('data-id');
+                    const sz = actionEl.getAttribute('data-size');
+                    state.selectedSizes[id] = sz;
+                    renderDetailSizeOptions(id, sz);
+                    renderCatalog();
+                } else if (action === 'order-card') {
+                    e.stopPropagation();
+                    const id = actionEl.getAttribute('data-id');
+                    openCheckoutModal(id, state.selectedSizes[id] || 'M');
+                } else if (action === 'order-from-detail') {
+                    if (state.detailProductId) {
+                        openCheckoutModal(state.detailProductId, state.selectedSizes[state.detailProductId] || 'M');
+                    }
+                } else if (action === 'adjust-qty') {
+                    const delta = parseInt(actionEl.getAttribute('data-delta'), 10) || 0;
+                    state.checkout.qty = Math.max(1, Math.min(20, state.checkout.qty + delta));
+                    syncCheckoutUI();
+                } else if (action === 'select-checkout-size') {
+                    const sz = actionEl.getAttribute('data-size');
+                    state.checkout.size = sz;
+                    if (state.checkout.productId) {
+                        state.selectedSizes[state.checkout.productId] = sz;
+                        renderCatalog();
+                        if (state.detailProductId === state.checkout.productId) {
+                            renderDetailSizeOptions(state.detailProductId, sz);
+                        }
+                    }
+                    syncCheckoutUI();
+                } else if (action === 'copy-number') {
+                    const num = actionEl.getAttribute('data-number');
+                    const label = actionEl.getAttribute('data-label');
+                    copyText(num, label);
+                } else if (action === 'select-payment') {
+                    state.checkout.paymentMethod = actionEl.getAttribute('data-method') || 'bKash';
+                    syncCheckoutUI();
+                } else if (action === 'close-checkout') {
+                    closeCheckoutModal();
+                } else if (action === 'close-confirmation') {
+                    document.getElementById('confirmation-modal').classList.add('hidden');
+                } else if (action === 'view-orders-from-conf') {
+                    document.getElementById('confirmation-modal').classList.add('hidden');
+                    openRecentOrdersModal();
+                } else if (action === 'open-orders-modal') {
+                    openRecentOrdersModal();
+                } else if (action === 'close-orders-modal') {
+                    closeRecentOrdersModal();
+                }
+            });
+
+            // Keyboard support for Escape and Enter/Space on interactive containers
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    if (!document.getElementById('image-lightbox-modal').classList.contains('hidden')) {
+                        closeImageLightbox();
+                    } else if (!document.getElementById('checkout-modal').classList.contains('hidden')) {
+                        closeCheckoutModal();
+                    } else if (!document.getElementById('confirmation-modal').classList.contains('hidden')) {
+                        document.getElementById('confirmation-modal').classList.add('hidden');
+                    } else if (!document.getElementById('recent-orders-modal').classList.contains('hidden')) {
+                        closeRecentOrdersModal();
+                    } else if (state.detailProductId) {
+                        closeProductDetail();
+                    }
+                } else if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute('role') === 'button') {
+                    e.preventDefault();
+                    e.target.click();
+                }
+            });
+
+            // --- INITIALIZE ---
+            renderCatalog();
+            renderRecentOrders();
+        })();
+    </script>
+</body>
+</html>
