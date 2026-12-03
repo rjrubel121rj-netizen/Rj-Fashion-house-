@@ -358,6 +358,16 @@
             </div>
 
             <div class="p-5 sm:p-6 space-y-5">
+                <!-- Payment Verification Notice Plate -->
+                <div class="p-3.5 rounded-2xl bg-[#FFE4EE]/75 border border-[#F3DCE4] text-xs text-[#1A1A24] space-y-1">
+                    <p class="font-bold text-[#9D174D] uppercase tracking-wider text-[11px]">
+                        Payment Verification Plate • Strict TrxID Check
+                    </p>
+                    <p class="leading-relaxed text-gray-700">
+                        Send the exact advance amount first, then enter your <strong>valid unique Transaction ID (TrxID)</strong>. Fake, test, short, or duplicate TrxIDs are blocked, and every submitted order starts as <strong>Pending</strong> until verified by admin.
+                    </p>
+                </div>
+
                 <!-- Selected Product Summary -->
                 <div class="p-4 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] space-y-3">
                     <div class="flex items-start justify-between gap-3">
@@ -474,14 +484,21 @@
                         </div>
                         <div>
                             <label for="order-trxid" class="block text-xs font-bold text-gray-700 mb-1">Transaction ID (TrxID) *</label>
-                            <input type="text" id="order-trxid" required placeholder="e.g. TRX9482KLM" class="w-full px-3.5 py-2.5 text-sm font-mono uppercase bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none">
+                            <input type="text" id="order-trxid" required placeholder="e.g. 8K9L2M4N7P" class="w-full px-3.5 py-2.5 text-sm font-mono uppercase bg-white border border-[#F3DCE4] focus:border-[#BE185D] rounded-xl outline-none">
                         </div>
                     </div>
+
+                    <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] text-xs text-gray-700 cursor-pointer select-none">
+                        <input type="checkbox" id="order-payment-confirmed" required class="mt-0.5 accent-[#BE185D] rounded shrink-0">
+                        <span>
+                            I confirm that I have already sent the advance payment to the selected <strong id="confirm-method-label">bKash</strong> number (<strong id="confirm-number-label" class="font-mono">01907213466</strong>) and entered the real TrxID from my payment receipt.
+                        </span>
+                    </label>
 
                     <p id="form-error-msg" class="hidden text-xs font-bold text-[#9D174D] bg-[#FFE4EE] border border-[#F3DCE4] px-3 py-2 rounded-xl"></p>
 
                     <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-[#1A1A24] hover:bg-gray-800 text-white text-sm font-bold transition-all">
-                        Confirm Advance Order
+                        Submit Order for Verification
                     </button>
                 </form>
             </div>
@@ -497,7 +514,7 @@
             <div class="w-12 h-12 rounded-2xl bg-[#FFE4EE] border border-[#F3DCE4] text-[#9D174D] flex items-center justify-center mx-auto mb-3 text-xl font-bold">
                 ✓
             </div>
-            <h3 id="confirmation-title" class="font-serif text-2xl font-bold text-[#1A1A24]">Order Confirmed</h3>
+            <h3 id="confirmation-title" class="font-serif text-2xl font-bold text-[#1A1A24]">Order Submitted (Pending)</h3>
             <p class="text-xs sm:text-sm text-gray-600 mt-1">
                 Order ID: <strong id="conf-order-id" class="font-mono text-[#1A1A24]">#RJ-0000</strong>
             </p>
@@ -587,6 +604,14 @@
                 Rocket: '01311311085'
             };
 
+            const BLOCKED_TRX_WORDS = new Set([
+                'TEST', 'TESTING', 'DEMO', 'FAKE', 'ABC', 'ABCD', 'ABCDE', 'ABCDEF',
+                'FREE', 'SKIP', 'NONE', 'NULL', 'NA', 'N/A', 'OK', 'OKAY',
+                'SAMPLE', 'DUMMY', 'TEMP', 'TEMPORARY', 'ASDF', 'QWERTY',
+                'TRXID', 'TRANSACTION', 'PAYMENT', 'PAID', 'CASH', 'COD',
+                'XXXX', 'XXXXX', 'XXXXXX', '0000', '1111', '1234', '12345', '123456'
+            ]);
+
             function getEmojiForCategory(category) {
                 const cat = String(category || '').toLowerCase();
                 if (cat.includes('pant') || cat.includes('chino') || cat.includes('denim') || cat.includes('trouser')) return '👖';
@@ -651,6 +676,39 @@
                 } catch (err) {
                     // Ignore storage quota errors
                 }
+            }
+
+            function validateTransactionId(rawTrxId, existingOrders) {
+                const clean = String(rawTrxId || '').replace(/\s+/g, '').toUpperCase();
+
+                if (!clean) {
+                    return { ok: false, error: 'Please enter the Transaction ID (TrxID) after completing payment.' };
+                }
+
+                if (clean.length < 6 || clean.length > 20) {
+                    return { ok: false, error: 'Invalid TrxID length. Enter a valid 6–20 character Transaction ID containing both letters and numbers.' };
+                }
+
+                if (!/^[A-Z0-9]+$/.test(clean)) {
+                    return { ok: false, error: 'Invalid TrxID format. Use only letters and numbers (no spaces or symbols).' };
+                }
+
+                if (!/[A-Z]/.test(clean) || !/[0-9]/.test(clean)) {
+                    return { ok: false, error: 'Invalid TrxID. A valid Transaction ID must contain both letters and numbers.' };
+                }
+
+                if (BLOCKED_TRX_WORDS.has(clean) || /^(.)\1+$/.test(clean)) {
+                    return { ok: false, error: 'Fake, test, or repeated TrxID values are not accepted.' };
+                }
+
+                const duplicate = Array.isArray(existingOrders) && existingOrders.some(
+                    ord => String(ord.trxId || '').trim().toUpperCase() === clean
+                );
+                if (duplicate) {
+                    return { ok: false, error: `TrxID "${clean}" has already been used on another order.` };
+                }
+
+                return { ok: true, value: clean };
             }
 
             // --- APPLICATION STATE ---
@@ -1185,6 +1243,8 @@
                 document.getElementById('pay-amount-text').textContent = formatBDT(totalOffer);
                 document.getElementById('pay-method-text').textContent = state.checkout.paymentMethod;
                 document.getElementById('pay-number-text').textContent = activeNumber;
+                document.getElementById('confirm-method-label').textContent = state.checkout.paymentMethod;
+                document.getElementById('confirm-number-label').textContent = activeNumber;
 
                 // Size buttons in checkout modal
                 const sizeWrap = document.getElementById('checkout-size-options');
@@ -1304,11 +1364,12 @@
                     const name = document.getElementById('order-name').value.trim();
                     const address = document.getElementById('order-address').value.trim();
                     const senderNumber = document.getElementById('order-sender-number').value.trim();
-                    const trxId = document.getElementById('order-trxid').value.trim().toUpperCase();
+                    const rawTrxId = document.getElementById('order-trxid').value.trim();
+                    const paymentConfirmed = document.getElementById('order-payment-confirmed').checked;
                     const errEl = document.getElementById('form-error-msg');
 
-                    if (!name || !address || !senderNumber || !trxId) {
-                        errEl.textContent = 'Please complete Customer Name, Delivery Address, Sender Mobile Number, and Transaction ID (TrxID).';
+                    if (!name || !address || !senderNumber) {
+                        errEl.textContent = 'Please complete Customer Name, Delivery Address, and Sender Mobile Number.';
                         errEl.classList.remove('hidden');
                         return;
                     }
@@ -1319,8 +1380,23 @@
                         return;
                     }
 
+                    const latestOrders = loadOrdersFromStorage();
+                    const trxCheck = validateTransactionId(rawTrxId, latestOrders);
+                    if (!trxCheck.ok) {
+                        errEl.textContent = trxCheck.error;
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    if (!paymentConfirmed) {
+                        errEl.textContent = 'Please check the payment confirmation box after sending your payment.';
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+
                     errEl.classList.add('hidden');
 
+                    const trxId = trxCheck.value;
                     const orderId = '#RJ-' + Math.floor(1000 + Math.random() * 9000);
                     const total = product.price * state.checkout.qty;
                     const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1342,7 +1418,6 @@
                         timestamp: nowStr
                     };
 
-                    const latestOrders = loadOrdersFromStorage();
                     latestOrders.unshift(newOrder);
                     saveOrdersToStorage(latestOrders);
                     state.recentOrders = latestOrders;
@@ -1353,6 +1428,7 @@
 
                     document.getElementById('conf-order-id').textContent = orderId;
                     document.getElementById('conf-summary-box').innerHTML = `
+                        <p><strong>Status:</strong> Pending Admin Payment Verification</p>
                         <p><strong>Item:</strong> ${escapeHTML(newOrder.productTitle)} (Size ${escapeHTML(newOrder.size)} × ${newOrder.qty})</p>
                         <p><strong>Paid Amount:</strong> ${formatBDT(newOrder.total)} via ${escapeHTML(newOrder.paymentMethod)}</p>
                         <p><strong>Sender Number:</strong> ${escapeHTML(newOrder.senderNumber)}</p>
