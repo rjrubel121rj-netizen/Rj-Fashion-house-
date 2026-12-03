@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RJ Fashion House • Admin Control Panel</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -21,53 +19,26 @@
         };
     </script>
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #FFF5F8;
-            color: #1A1A24;
-            overflow-x: hidden;
-        }
-        .fade-in {
-            animation: fadeIn 0.2s ease-out;
-        }
+        html { scroll-behavior: smooth; }
+        body { background-color: #FFF5F8; color: #1A1A24; overflow-x: hidden; }
+        .fade-in { animation: fadeIn 0.2s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .hidden {
-            display: none !important;
-            pointer-events: none !important;
-        }
-        button, a, input, select, textarea {
-            touch-action: manipulation;
-        }
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFF5F8;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #F3DCE4;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #BE185D;
-        }
+        .hidden { display: none !important; pointer-events: none !important; }
+        button, a, input, select, textarea { touch-action: manipulation; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FFF5F8; }
+        ::-webkit-scrollbar-thumb { background: #F3DCE4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #BE185D; }
     </style>
 </head>
 <body class="antialiased selection:bg-[#FFE4EE] selection:text-[#1A1A24] min-h-screen flex flex-col">
 
-    <!-- ===================================================================== -->
-    <!-- TOP HEADER & LIVE STATS                                               -->
-    <!-- ===================================================================== -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#F3DCE4]">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <!-- Brand & Panel Title -->
                 <div class="flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] flex items-center justify-center font-serif font-bold text-lg text-[#BE185D] shrink-0">
@@ -91,14 +62,13 @@
                     </a>
                 </div>
 
-                <!-- Header Actions -->
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
                         id="reset-catalog-btn"
                         class="px-3.5 py-2 rounded-2xl bg-[#FFF5F8] hover:bg-[#FFE4EE] border border-[#F3DCE4] text-[#9D174D] text-xs font-bold transition-colors"
                     >
-                        Reset Default Catalog
+                        Reset Empty Catalog
                     </button>
                     <a
                         href="index.html"
@@ -109,7 +79,6 @@
                 </div>
             </div>
 
-            <!-- Live Stats Strip -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-3.5 pt-3.5 border-t border-[#FFF5F8]">
                 <div class="bg-[#FFF5F8] rounded-2xl border border-[#F3DCE4] px-3.5 py-2.5">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-gray-500 block">Total Garments</span>
@@ -134,13 +103,9 @@
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- MAIN ADMIN WORKSPACE                                                  -->
-    <!-- ===================================================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- LEFT COLUMN: ADD / EDIT GARMENT FORM -->
             <section aria-labelledby="garment-form-heading" class="lg:col-span-5 bg-white rounded-3xl border border-[#F3DCE4] p-5 sm:p-6 shadow-2xs">
                 <div class="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#FFF5F8]">
                     <div>
@@ -207,7 +172,6 @@
                         </div>
                     </div>
 
-                    <!-- Custom Category Input (Shown when "+ Custom Category..." is selected) -->
                     <div id="custom-category-wrapper" class="hidden p-3 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4]">
                         <label for="garment-custom-category" class="block text-xs font-bold text-[#9D174D] mb-1">
                             Custom Category Name *
@@ -244,7 +208,6 @@
                         </div>
                     </div>
 
-                    <!-- Pricing & Live Discount / Savings Box -->
                     <div class="p-3.5 rounded-2xl bg-[#FFF5F8] border border-[#F3DCE4] space-y-3">
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -281,7 +244,6 @@
                         </div>
                     </div>
 
-                    <!-- Size Checkboxes (M, L, XL) -->
                     <div>
                         <span class="block text-xs font-bold text-gray-700 mb-1.5">Sizes *</span>
                         <div class="flex items-center gap-2.5">
@@ -300,7 +262,6 @@
                         </div>
                     </div>
 
-                    <!-- Garment Photo URL + Local File Upload + Live Preview -->
                     <div class="p-3.5 rounded-2xl bg-[#FFF5F8]/80 border border-[#F3DCE4] space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <label for="garment-img-url" class="block text-xs font-bold text-gray-700">Photo URL</label>
@@ -314,7 +275,7 @@
                         >
 
                         <div>
-                            <label for="garment-img-file" class="block text-xs font-bold text-gray-700 mb-1">Upload Image File (Data URL)</label>
+                            <label for="garment-img-file" class="block text-xs font-bold text-gray-700 mb-1">Upload Image File (Auto-Compressed)</label>
                             <input
                                 type="file"
                                 id="garment-img-file"
@@ -323,7 +284,6 @@
                             >
                         </div>
 
-                        <!-- Live Preview Box -->
                         <div class="flex items-center gap-3 pt-1">
                             <div class="w-20 h-20 rounded-2xl bg-white border border-[#F3DCE4] overflow-hidden flex items-center justify-center shrink-0">
                                 <img
@@ -337,7 +297,7 @@
                             </div>
                             <div class="text-[11px] text-gray-600 leading-snug">
                                 <p class="font-bold text-[#1A1A24]">Live Garment Preview</p>
-                                <p class="mt-0.5">Use clean garment photos without human models.</p>
+                                <p id="garment-compression-info" class="mt-0.5">Use clean garment photos or upload an image.</p>
                             </div>
                         </div>
                     </div>
@@ -354,10 +314,8 @@
                 </form>
             </section>
 
-            <!-- RIGHT COLUMN: GARMENTS INVENTORY & CUSTOMER ORDERS -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- GARMENTS INVENTORY SECTION -->
                 <section aria-labelledby="inventory-heading" class="bg-white rounded-3xl border border-[#F3DCE4] p-5 sm:p-6 shadow-2xs">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#FFF5F8]">
                         <div>
@@ -385,12 +343,9 @@
                         </div>
                     </div>
 
-                    <div id="inventory-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="inventory-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
                 </section>
 
-                <!-- CUSTOMER ORDERS MANAGER SECTION -->
                 <section aria-labelledby="orders-manager-heading" class="bg-white rounded-3xl border border-[#F3DCE4] p-5 sm:p-6 shadow-2xs">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#FFF5F8]">
                         <div>
@@ -409,27 +364,20 @@
                         </button>
                     </div>
 
-                    <div id="orders-manager-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="orders-manager-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
                 </section>
 
             </div>
         </div>
     </main>
 
-    <!-- Minimal Footer -->
     <footer class="bg-white border-t border-[#F3DCE4] py-5 text-center text-xs text-gray-600 mt-6">
         <p class="font-serif font-bold text-[#1A1A24] text-sm">RJ Fashion House</p>
         <p class="mt-0.5">bKash / Nagad: 01907213466 • Rocket: 01311311085</p>
     </footer>
 
-    <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
 
-    <!-- ===================================================================== -->
-    <!-- STANDALONE ADMIN PANEL SCRIPT                                         -->
-    <!-- ===================================================================== -->
     <script>
         (function () {
             'use strict';
@@ -437,16 +385,8 @@
             const SIZES = ['M', 'L', 'XL'];
             const ORDER_STATUSES = ['Pending', 'Verified', 'Delivered'];
             const PRESET_CATEGORIES = [
-                'Shirt',
-                'Pant',
-                'Saree',
-                'Panjabi',
-                'Hoodie',
-                'Three-Piece',
-                'Polo Shirt',
-                'Kurta',
-                'T-Shirt',
-                'Jacket'
+                'Shirt', 'Pant', 'Saree', 'Panjabi', 'Hoodie',
+                'Three-Piece', 'Polo Shirt', 'Kurta', 'T-Shirt', 'Jacket'
             ];
 
             const STORAGE_KEYS = {
@@ -460,151 +400,17 @@
                 Rocket: '01311311085'
             };
 
-            const DEFAULT_GARMENTS = [
-                {
-                    id: 'rj-sh-101',
-                    sku: 'RJ-SH-101',
-                    title: 'Crisp Ivory Cotton Oxford Shirt',
-                    category: 'Shirt',
-                    filterGroup: 'Shirts',
-                    fabric: '100% Combed Cotton Oxford',
-                    color: 'Crisp Ivory',
-                    tags: ['formal', 'casual', 'office', 'cotton', 'white', 'ivory', 'oxford', 'shirt'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1050,
-                    price: 590,
-                    img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '👔'
-                },
-                {
-                    id: 'rj-sh-102',
-                    sku: 'RJ-SH-102',
-                    title: 'Sky Blue Chambray Casual Shirt',
-                    category: 'Shirt',
-                    filterGroup: 'Shirts',
-                    fabric: 'Soft Washed Chambray',
-                    color: 'Sky Blue',
-                    tags: ['casual', 'chambray', 'blue', 'denim shirt', 'everyday', 'shirt'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1150,
-                    price: 650,
-                    img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '👔'
-                },
-                {
-                    id: 'rj-pt-201',
-                    sku: 'RJ-PT-201',
-                    title: 'Warm Khaki Stretch Chino Pant',
-                    category: 'Pant',
-                    filterGroup: 'Pants',
-                    fabric: 'Stretch Cotton Twill',
-                    color: 'Warm Khaki',
-                    tags: ['chino', 'khaki', 'stretch', 'casual', 'trouser', 'pant'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1250,
-                    price: 690,
-                    img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '👖'
-                },
-                {
-                    id: 'rj-pt-202',
-                    sku: 'RJ-PT-202',
-                    title: 'Classic Indigo Straight Denim Pant',
-                    category: 'Pant',
-                    filterGroup: 'Pants',
-                    fabric: 'Soft Denim Twill',
-                    color: 'Indigo Blue',
-                    tags: ['jeans', 'denim', 'indigo', 'blue', 'straight', 'pant'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1450,
-                    price: 790,
-                    img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '👖'
-                },
-                {
-                    id: 'rj-sr-301',
-                    sku: 'RJ-SR-301',
-                    title: 'Rose Silk Handloom Saree',
-                    category: 'Saree',
-                    filterGroup: 'Saree',
-                    fabric: 'Soft Handloom Silk',
-                    color: 'Rose Pink',
-                    tags: ['saree', 'silk', 'handloom', 'rose', 'festive', 'ethnic'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 2800,
-                    price: 1650,
-                    img: 'https://images.unsplash.com/photo-1610030469983-98e5669fe564?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '🥻'
-                },
-                {
-                    id: 'rj-pj-401',
-                    sku: 'RJ-PJ-401',
-                    title: 'Textured Ivory Cotton Panjabi',
-                    category: 'Panjabi',
-                    filterGroup: 'Panjabi',
-                    fabric: 'Slub Cotton Weave',
-                    color: 'Ivory Cream',
-                    tags: ['panjabi', 'cotton', 'ivory', 'festive', 'eid', 'ethnic'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1650,
-                    price: 980,
-                    img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '🧥'
-                },
-                {
-                    id: 'rj-hd-501',
-                    sku: 'RJ-HD-501',
-                    title: 'Blush Fleece Pullover Hoodie',
-                    category: 'Hoodie',
-                    filterGroup: 'Hoodie',
-                    fabric: 'Brushed Cotton Fleece',
-                    color: 'Blush Pink',
-                    tags: ['hoodie', 'fleece', 'winter', 'pullover', 'blush', 'casual'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 1550,
-                    price: 890,
-                    img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '🧥'
-                },
-                {
-                    id: 'rj-tp-601',
-                    sku: 'RJ-TP-601',
-                    title: 'Printed Lawn Three-Piece Set',
-                    category: 'Three-Piece',
-                    filterGroup: 'Three-Piece',
-                    fabric: 'Cambric Lawn Cotton',
-                    color: 'Petal Pink & White',
-                    tags: ['three-piece', '3 piece', 'lawn', 'suit', 'salwar kameez', 'printed'],
-                    sizes: ['M', 'L', 'XL'],
-                    originalPrice: 2200,
-                    price: 1290,
-                    img: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=900&q=80',
-                    fallbackEmoji: '👗'
-                }
-            ];
+            function createEmptyCatalog() {
+                return [];
+            }
 
             function getEmojiForCategory(category) {
                 const map = {
-                    Shirt: '👔',
-                    Pant: '👖',
-                    Saree: '🥻',
-                    Panjabi: '🧥',
-                    Hoodie: '🧥',
-                    'Three-Piece': '👗',
-                    'Polo Shirt': '👕',
-                    Kurta: '👘',
-                    'T-Shirt': '👕',
-                    Jacket: '🧥'
+                    Shirt: '👔', Pant: '👖', Saree: '🥻', Panjabi: '🧥',
+                    Hoodie: '🧥', 'Three-Piece': '👗', 'Polo Shirt': '👕',
+                    Kurta: '👘', 'T-Shirt': '👕', Jacket: '🧥'
                 };
                 return map[category] || '👚';
-            }
-
-            function cloneDefaultGarments() {
-                return DEFAULT_GARMENTS.map(item => ({
-                    ...item,
-                    sizes: item.sizes.slice(),
-                    tags: item.tags.slice()
-                }));
             }
 
             function normalizeProduct(item) {
@@ -632,14 +438,12 @@
             function loadProducts() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEYS.products);
-                    if (!raw) return cloneDefaultGarments();
+                    if (!raw) return createEmptyCatalog();
                     const parsed = JSON.parse(raw);
-                    if (!Array.isArray(parsed) || parsed.length === 0) {
-                        return cloneDefaultGarments();
-                    }
+                    if (!Array.isArray(parsed)) return createEmptyCatalog();
                     return parsed.map(normalizeProduct);
                 } catch (err) {
-                    return cloneDefaultGarments();
+                    return createEmptyCatalog();
                 }
             }
 
@@ -755,10 +559,6 @@
                     selectEl.value = selectedValue;
                     customWrapper.classList.add('hidden');
                     customInput.value = '';
-                } else if (selectedValue && !PRESET_CATEGORIES.includes(selectedValue)) {
-                    selectEl.value = selectedValue;
-                    customWrapper.classList.add('hidden');
-                    customInput.value = '';
                 } else {
                     selectEl.value = 'Shirt';
                     customWrapper.classList.add('hidden');
@@ -812,10 +612,15 @@
                 }
             }
 
-            function syncFormImagePreview(src) {
+            function syncFormImagePreview(src, infoText) {
                 const imgEl = document.getElementById('garment-preview-img');
                 const fallbackEl = document.getElementById('garment-preview-fallback');
+                const infoEl = document.getElementById('garment-compression-info');
                 if (!imgEl || !fallbackEl) return;
+
+                if (infoEl && typeof infoText === 'string') {
+                    infoEl.textContent = infoText;
+                }
 
                 if (src && src.trim()) {
                     fallbackEl.classList.add('hidden');
@@ -825,6 +630,39 @@
                     imgEl.style.display = 'none';
                     fallbackEl.classList.remove('hidden');
                 }
+            }
+
+            function compressImageFile(file, maxWidth, quality) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        const img = new Image();
+                        img.onload = function () {
+                            let width = img.width;
+                            let height = img.height;
+                            if (width > maxWidth) {
+                                height = Math.round((height * maxWidth) / width);
+                                width = maxWidth;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            if (!ctx) {
+                                reject(new Error('Canvas context unavailable'));
+                                return;
+                            }
+                            ctx.drawImage(img, 0, 0, width, height);
+                            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                            const approxKB = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+                            resolve({ dataUrl, width, height, approxKB });
+                        };
+                        img.onerror = reject;
+                        img.src = String(ev.target.result || '');
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
             }
 
             function resetForm() {
@@ -851,7 +689,7 @@
                 });
 
                 updateLiveDiscountPreview();
-                syncFormImagePreview('');
+                syncFormImagePreview('', 'Use clean garment photos or upload an image.');
             }
 
             function startEditProduct(productId) {
@@ -883,7 +721,7 @@
                 });
 
                 updateLiveDiscountPreview();
-                syncFormImagePreview(product.img);
+                syncFormImagePreview(product.img, isDataUrl ? 'Stored compressed image' : 'Photo URL preview');
 
                 document.getElementById('garment-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
@@ -927,7 +765,7 @@
                 if (filtered.length === 0) {
                     listEl.innerHTML = `
                         <div class="text-center py-8 px-4 rounded-2xl bg-[#FFF5F8] border border-dashed border-[#F3DCE4] text-xs sm:text-sm text-gray-600">
-                            No garments match your current filter or search.
+                            ${state.products.length === 0 ? 'Catalog is empty. Add your first garment using the form.' : 'No garments match your current filter or search.'}
                         </div>
                     `;
                     return;
@@ -1063,7 +901,6 @@
                 }).join('');
             }
 
-            // --- FORM & INPUT EVENTS ---
             document.getElementById('garment-category').addEventListener('change', function (e) {
                 const wrapper = document.getElementById('custom-category-wrapper');
                 const customInput = document.getElementById('garment-custom-category');
@@ -1086,23 +923,27 @@
                     state.uploadedDataUrl = '';
                     document.getElementById('garment-img-file').value = '';
                 }
-                syncFormImagePreview(val || state.uploadedDataUrl);
+                syncFormImagePreview(val || state.uploadedDataUrl, val ? 'Photo URL preview' : 'Use clean garment photos or upload an image.');
             });
 
-            document.getElementById('garment-img-file').addEventListener('change', function (e) {
+            document.getElementById('garment-img-file').addEventListener('change', async function (e) {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
                 if (!file.type.startsWith('image/')) {
                     showToast('Please select a valid image file.');
                     return;
                 }
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    state.uploadedDataUrl = String(ev.target.result || '');
+                try {
+                    const compressed = await compressImageFile(file, 900, 0.72);
+                    state.uploadedDataUrl = compressed.dataUrl;
                     document.getElementById('garment-img-url').value = '';
-                    syncFormImagePreview(state.uploadedDataUrl);
-                };
-                reader.readAsDataURL(file);
+                    syncFormImagePreview(
+                        compressed.dataUrl,
+                        `Compressed to ${compressed.width}×${compressed.height} (~${compressed.approxKB} KB)`
+                    );
+                } catch (err) {
+                    showToast('Could not process image file.');
+                }
             });
 
             document.getElementById('cancel-edit-btn').addEventListener('click', function () {
@@ -1236,14 +1077,14 @@
             });
 
             document.getElementById('reset-catalog-btn').addEventListener('click', function () {
-                state.products = cloneDefaultGarments();
+                state.products = createEmptyCatalog();
                 saveProducts(state.products);
                 state.inventoryCategory = 'All';
                 resetForm();
                 syncInventoryFilterOptions();
                 renderStats();
                 renderInventory();
-                showToast('Reset catalog to default garments.');
+                showToast('Catalog reset to empty ([]).');
             });
 
             document.getElementById('clear-all-orders-btn').addEventListener('click', function () {
@@ -1307,7 +1148,6 @@
                 }
             });
 
-            // Initial render
             syncCategorySelectOptions('Shirt', false);
             syncInventoryFilterOptions();
             renderStats();
